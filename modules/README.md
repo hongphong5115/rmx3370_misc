@@ -20,10 +20,15 @@ The [app manifest](dev-agy/app/AndroidManifest.xml) targets API 33. The [builder
 
 ```sh
 python3 modules/dev-agy/build.py
-python3 modules/dev-agy/tools/run_tests.py --compile-only
 ```
 
-The second command compiles test DEX files without contacting a phone. Removing `--compile-only` runs the tests over ADB on the selected device. A locally debug-signed build can have a different signing identity from the release APK.
+The builder verifies the APK signature and compiles the test DEX. To recompile the tests after editing a test file, run `python3 modules/dev-agy/tools/run_tests.py --compile-only`. Omitting `--compile-only` runs the tests over ADB on the selected device.
+
+## What CI runs
+
+The [NoMount job](../.github/workflows/ci.yml) builds both ZIPs and checks the compressed data in each archive. The [Vector job](../.github/ci/test-app.sh) uses JDK 17, Android API 33 and Build Tools 34.0.0. It checks the debug APK and runs `ConfigDataTest` and `PolicyTest` on the JVM. The JSON library on the JVM classpath stays out of the APK.
+
+These checks require no phone. Test installation and behavior on the target firmware separately. See [Comparing a local build](../docs/VERIFY.md#comparing-a-local-build) for differences in ZIP compression and APK signing.
 
 [App features](dev-agy/README.md) · [Policy tests](dev-agy/tests/) · [Release files](https://github.com/hongphong5115/rmx3370_misc/releases/tag/v1.0.0)
 
