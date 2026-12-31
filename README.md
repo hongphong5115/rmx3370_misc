@@ -1,27 +1,19 @@
-<p align="center">
-  <a href="https://hongphong5115.github.io/rmx3370_misc/"><img src="docs/assets/banner.svg" width="100%" alt="RMX3370 Toolkit · realme GT Neo 2 · bitra"></a>
-</p>
+# RMX3370 Toolkit
 
-<p align="center">
-  <strong>Modules, app tweaks and build tools for the realme GT Neo 2.</strong><br>
-  <a href="https://hongphong5115.github.io/rmx3370_misc/"><strong>Explore the documentation →</strong></a> &nbsp;·&nbsp; <a href="https://github.com/hongphong5115/rmx3370_misc/releases/latest">Latest release</a> &nbsp;·&nbsp; <a href="https://github.com/hongphong5115/kernel_rmx3370">RMX3370 Kernel</a>
-</p>
+**English** · [Vietnamese](README.vi.md)
 
-<p align="center">
-  <a href="https://github.com/hongphong5115/rmx3370_misc/releases/latest"><img src="https://img.shields.io/github/v/release/hongphong5115/rmx3370_misc?label=release&amp;color=b7a6ff&amp;style=flat-square&amp;labelColor=242935" alt="Release"></a>
-  <a href="https://github.com/hongphong5115/rmx3370_misc/tree/main/modules"><img src="https://img.shields.io/badge/Android-13-96e5c3?logo=android&amp;logoColor=white&amp;style=flat-square&amp;labelColor=242935" alt="Android 13"></a>
-  <a href="modules/dev-agy/README.md"><img src="https://img.shields.io/badge/realme_UI-4.0-b7a6ff?label=realme%20UI&amp;style=flat-square&amp;labelColor=242935" alt="realme UI 4.0"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ccd5e1?label=license&amp;style=flat-square&amp;labelColor=242935" alt="MIT"></a>
-</p>
+<a href="https://github.com/hongphong5115/rmx3370_misc/releases/latest"><img src="https://img.shields.io/github/v/release/hongphong5115/rmx3370_misc?label=release&amp;color=2878b5&amp;style=flat-square&amp;labelColor=242935" alt="Release"></a>
+<a href="https://github.com/hongphong5115/rmx3370_misc/tree/main/modules"><img src="https://img.shields.io/badge/Android-13-4c8b6e?logo=android&amp;logoColor=white&amp;style=flat-square&amp;labelColor=242935" alt="Android 13"></a>
+<a href="modules/dev-agy/README.md"><img src="https://img.shields.io/badge/realme_UI-4.0-2878b5?label=realme%20UI&amp;style=flat-square&amp;labelColor=242935" alt="realme UI 4.0"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-677484?label=license&amp;style=flat-square&amp;labelColor=242935" alt="MIT"></a>
 
-<p align="center">
-  <strong>English</strong> · <a href="README.vi.md">Tiếng Việt</a> &nbsp; / &nbsp; <a href="https://github.com/hongphong5115/rmx3370_misc/issues/new?template=bug_report.yml">Report a bug</a> · <a href="https://github.com/hongphong5115/rmx3370_misc/issues/new?template=feature_request.yml">Request a feature</a>
-</p>
+Two NoMount modules and a Vector app for the **realme GT Neo 2** (`RMX3370`, `bitra`). Each package works independently. The source tree also includes the tools used to build the kernel ZIP on Windows and WSL.
 
+**[Latest release](https://github.com/hongphong5115/rmx3370_misc/releases/latest)** · [RMX3370 Kernel](https://github.com/hongphong5115/kernel_rmx3370) · [Report a bug](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=feature_request.yml)
 
 ## Packages
 
-Want newer emoji? The **Noto Emoji ZIP** is enough. To change rotation for one app or hide the navigation bar, choose **realme** instead. Each download works independently of the other two.
+For newer emoji, download **Noto Emoji**. For per-app rotation or navigation bar settings, choose the **realme APK**. **Core AIO** applies all three changes in its profile together.
 
 [Check a file](#verify-a-download) · [Build from source](#building-from-source) · [Recovery](#flashing--recovery-notes) · [Get help](#contributing)
 
@@ -37,28 +29,21 @@ Want newer emoji? The **Noto Emoji ZIP** is enough. To change rotation for one a
 - **The APK** targets Vector 2.2 on the RU firmware `RMX3370_13.1.0.1100(EX01)`. Open its settings from the module manager. The launcher icon is hidden by default.
 - **Looking for the kernel?** The [kernel ZIP](https://github.com/hongphong5115/kernel_rmx3370/releases/latest) has its own release and checksum.
 
+### Noto Emoji preview
+
+<a href="https://github.com/googlefonts/noto-emoji/releases/tag/v2026-09-24-unicode18_0"><img align="right" width="84" alt="Noto Emoji, cracking face" src="https://raw.githubusercontent.com/googlefonts/noto-emoji/v2026-09-24-unicode18_0/2D/svg/emoji_u1faeb.svg"></a>
+
+The image on the right is Google’s [Noto artwork](https://github.com/googlefonts/noto-emoji/blob/v2026-09-24-unicode18_0/2D/svg/emoji_u1faeb.svg) for *cracking face*, a character added in [Unicode Emoji 18.0](https://unicode.org/emoji/charts-18.0/emoji-released.html).
+
+Copy **🫫** (`U+1FAEB`) into the app you want to check. A box usually means that the app or its font lacks the glyph. An app with its own emoji set may show a different design.
+
+<br clear="right">
+
 ## Verify a download
 
-[Select the ZIP or APK in your browser](https://hongphong5115.github.io/rmx3370_misc/#verify). Your browser computes its SHA-256 locally and identifies the matching v1.0.0 package. If there is no match, do not install it.
+Compare the SHA-256 of each ZIP or APK with its entry in [SHA256SUMS.txt](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/SHA256SUMS.txt). If any value differs, do not install that file.
 
-<details>
-<summary>Check with Linux, WSL or Windows PowerShell</summary>
-
-Save [SHA256SUMS.txt](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/SHA256SUMS.txt) beside the files you downloaded.
-
-On Linux or WSL, check that each selected filename appears with `OK`.
-
-```sh
-sha256sum --ignore-missing -c SHA256SUMS.txt
-```
-
-In PowerShell, compare all 64 characters with the line for each filename.
-
-```powershell
-Get-ChildItem -File -Path *.zip,*.apk | Get-FileHash -Algorithm SHA256
-```
-
-</details>
+[How to verify a download on Windows, Linux or macOS](docs/VERIFY.md)
 
 ## Building from source
 
