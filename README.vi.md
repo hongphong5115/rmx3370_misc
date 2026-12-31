@@ -9,11 +9,11 @@
 
 Hai mô-đun NoMount và một ứng dụng Vector cho **realme GT Neo 2** (`RMX3370`, `bitra`). Bạn có thể cài riêng từng gói. Kho mã nguồn còn có bộ công cụ đóng gói kernel trên Windows và WSL.
 
-**[Bản phát hành mới nhất](https://github.com/hongphong5115/rmx3370_misc/releases/latest)** · [RMX3370 Kernel](https://github.com/hongphong5115/kernel_rmx3370/blob/main/README.vi.md) · [Báo lỗi](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=bug_report.yml) · [Đề xuất tính năng](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=feature_request.yml)
+**[Bản phát hành mới nhất](https://github.com/hongphong5115/rmx3370_misc/releases/latest)** · [Tài liệu](docs/vi/) · [RMX3370 Kernel](https://github.com/hongphong5115/kernel_rmx3370/blob/main/README.vi.md) · [Báo lỗi](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=bug_report.yml) · [Đề xuất tính năng](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=feature_request.yml)
 
 ## Chọn gói cần tải
 
-Chọn **Noto Emoji** nếu bạn muốn cập nhật emoji. Chọn **realme APK** để chỉnh chiều xoay hoặc thanh điều hướng theo từng ứng dụng. **Core AIO** áp dụng cùng lúc cả ba thay đổi trong cấu hình.
+**v1.0.0** là phiên bản của bộ Toolkit. Mỗi gói có số phiên bản và yêu cầu riêng. Bạn có thể chọn từng gói theo nhu cầu.
 
 [Kiểm tra tệp](#kiểm-tra-tệp) · [Biên dịch](#biên-dịch) · [Khôi phục](#khôi-phục) · [Hỗ trợ](#đóng-góp)
 
@@ -21,12 +21,12 @@ Chọn **Noto Emoji** nếu bạn muốn cập nhật emoji. Chọn **realme APK
 | --- | --- |
 | **[Noto Emoji ZIP](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/noto-emoji-u18-nomount-v2.057.2.zip)**<br>`v2.057.2` | Cập nhật emoji lên Unicode 18 cho Android và EmojiCompat, kèm biểu tượng cờ và phông chữ cho ứng dụng cũ. [Xem bốn tệp phông chữ](modules/noto-emoji-u18/build_emoji.py). |
 | **[Core AIO ZIP](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/realme-aio-v2.0.1.zip)**<br>`v2.0.1` | Tắt đồng thời Soter, O1 Ultra Vision và Dolby Atmos. [Xem cấu hình trước khi cài](modules/realme-aio/profile/). |
-| **[realme APK](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/com.realme.apk)**<br>`com.realme` | Gán thao tác cho từng góc vuốt, chỉnh chiều xoay và thanh hệ thống theo ứng dụng, cho phép nhiều ứng dụng cùng phát âm thanh. [Hướng dẫn sử dụng](modules/dev-agy/README.md). |
+| **[realme APK](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/com.realme.apk)**<br>`v1.3.0` | Gán thao tác cho từng góc vuốt, chỉnh chiều xoay và thanh hệ thống theo ứng dụng, cho phép nhiều ứng dụng cùng phát âm thanh. [Hướng dẫn sử dụng](modules/dev-agy/README.md). |
 
 ### Trước khi cài
 
 - **Hai gói ZIP** cần NoMount 2.4.x trên kernel tương thích. Dự án nhắm tới Android 13 với realme UI 4.0.
-- **Ứng dụng realme** dành cho Vector 2.2 trên ROM RU `RMX3370_13.1.0.1100(EX01)`. Biểu tượng ứng dụng mặc định bị ẩn. Hãy mở phần cài đặt từ trình quản lý mô-đun.
+- **Ứng dụng realme** (`com.realme`) dành cho Vector 2.2 trên ROM RU `RMX3370_13.1.0.1100(EX01)`. Biểu tượng ứng dụng mặc định bị ẩn. Hãy mở phần cài đặt từ trình quản lý mô-đun.
 - Nếu bạn cần **kernel**, hãy tải [ZIP kernel và mã kiểm tra tương ứng](https://github.com/hongphong5115/kernel_rmx3370/releases/latest) ở trang phát hành riêng.
 
 ### Xem thử Noto Emoji
@@ -43,7 +43,7 @@ Hãy sao chép **🫫** (`U+1FAEB`) vào ứng dụng bạn muốn kiểm tra. N
 
 Đối chiếu mã SHA-256 của từng tệp ZIP hoặc APK với dòng tương ứng trong [SHA256SUMS.txt](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/SHA256SUMS.txt). Nếu mã không khớp, hãy dừng cài đặt.
 
-[Cách kiểm tra tệp trên Windows, Linux và macOS](docs/vi/VERIFY.md)
+[Hướng dẫn cho Windows, Linux và macOS](docs/vi/VERIFY.md) · [Ghi chú phát hành](https://github.com/hongphong5115/rmx3370_misc/releases/tag/v1.0.0) · [Mã nguồn v1.0.0](https://github.com/hongphong5115/rmx3370_misc/tree/v1.0.0)
 
 ## Biên dịch
 
@@ -67,6 +67,8 @@ Nếu muốn tạo ZIP kernel, hãy xem [quy trình dành cho Windows và WSL2](
 
 ## Đóng góp
 
+[Hỏi đáp](https://github.com/hongphong5115/rmx3370_misc/discussions/categories/q-a) · [Báo lỗi biên dịch](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=build_report.yml) · [Tìm issue](https://github.com/hongphong5115/rmx3370_misc/issues)
+
 Khi báo lỗi, hãy ghi rõ tên gói, phiên bản framework, vùng ROM và hiện tượng gặp phải. Chỉ gửi những dòng nhật ký liên quan sau khi đã ẩn thông tin cá nhân. [Báo riêng lỗi bảo mật](https://github.com/hongphong5115/rmx3370_misc/security/advisories/new).
 
 [Hướng dẫn đóng góp](docs/vi/CONTRIBUTING.md) · [Hỗ trợ](docs/vi/SUPPORT.md) · [Quy tắc ứng xử](docs/vi/CODE_OF_CONDUCT.md) · [Chính sách bảo mật](docs/vi/SECURITY.md)
@@ -76,3 +78,5 @@ Khi báo lỗi, hãy ghi rõ tên gói, phiên bản framework, vùng ROM và hi
 Toolkit dùng [NoMount](https://github.com/maxsteeel/nomount), [Google Noto Emoji](https://github.com/googlefonts/noto-emoji) và [AnyKernel3](https://github.com/osm0sis/AnyKernel3) cùng [kernel RMX3370](https://github.com/hongphong5115/kernel_rmx3370).
 
 Mã của Toolkit sử dụng [giấy phép MIT](LICENSE). Phông chữ, công cụ bên thứ ba và mã kernel giữ giấy phép riêng.
+
+[Các dự án gốc và thông tin bản quyền](THIRD-PARTY-NOTICES.md)
