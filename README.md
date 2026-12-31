@@ -1,89 +1,93 @@
-# rmx3370_misc
+<p align="center">
+  <a href="https://hongphong5115.github.io/rmx3370_misc/"><img src="docs/assets/banner.svg" width="100%" alt="RMX3370 Toolkit · realme GT Neo 2 · bitra"></a>
+</p>
 
-[![Release](https://img.shields.io/github/v/release/hongphong5115/rmx3370_misc?label=Release&logo=github)](https://github.com/hongphong5115/rmx3370_misc/releases/latest)
-[![Device](https://img.shields.io/badge/Device-Realme%20GT%20Neo%202%20(RMX3370)-blue)](https://github.com/hongphong5115/kernel_rmx3370)
-[![OS](https://img.shields.io/badge/ROM-Realme%20UI%204.0%20(Android%2013)-green)](#)
-[![License: MIT](https://img.shields.io/badge/License-MIT-orange)](LICENSE)
+<p align="center">
+  <strong>Modules, app tweaks and build tools for the realme GT Neo 2.</strong><br>
+  <a href="https://hongphong5115.github.io/rmx3370_misc/"><strong>Explore the documentation →</strong></a> &nbsp;·&nbsp; <a href="https://github.com/hongphong5115/rmx3370_misc/releases/latest">Latest release</a> &nbsp;·&nbsp; <a href="https://github.com/hongphong5115/kernel_rmx3370">RMX3370 Kernel</a>
+</p>
 
-Companion userspace modules, Xposed tweaks, kernel build scripts, and Qualcomm EDL 9008 recovery utilities for **Realme GT Neo 2 (`RMX3370RU` / `bitra`)** running **Realme UI 4.0 (`RMX3370_13.1.0.1100`)**.
+<p align="center">
+  <a href="https://github.com/hongphong5115/rmx3370_misc/releases/latest"><img src="https://img.shields.io/github/v/release/hongphong5115/rmx3370_misc?label=release&amp;color=b7a6ff&amp;style=flat-square&amp;labelColor=242935" alt="Release"></a>
+  <a href="https://github.com/hongphong5115/rmx3370_misc/tree/main/modules"><img src="https://img.shields.io/badge/Android-13-96e5c3?logo=android&amp;logoColor=white&amp;style=flat-square&amp;labelColor=242935" alt="Android 13"></a>
+  <a href="modules/dev-agy/README.md"><img src="https://img.shields.io/badge/realme_UI-4.0-b7a6ff?label=realme%20UI&amp;style=flat-square&amp;labelColor=242935" alt="realme UI 4.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ccd5e1?label=license&amp;style=flat-square&amp;labelColor=242935" alt="MIT"></a>
+</p>
 
-- **Companion Kernel:** [`hongphong5115/kernel_rmx3370`](https://github.com/hongphong5115/kernel_rmx3370)
+<p align="center">
+  <strong>English</strong> · <a href="README.vi.md">Tiếng Việt</a> &nbsp; / &nbsp; <a href="https://github.com/hongphong5115/rmx3370_misc/issues/new?template=bug_report.yml">Report a bug</a> · <a href="https://github.com/hongphong5115/rmx3370_misc/issues/new?template=feature_request.yml">Request a feature</a>
+</p>
 
----
 
-## Repository Layout
+## Packages
 
-| Path | Description |
-| :--- | :--- |
-| [`modules/realme-aio/`](modules/realme-aio/) | Zero-leak NoMount VFS module (`realme_aio v2.0.1`) disabling Soter, O1 Ultra Vision & Dolby Atmos |
-| [`modules/noto-emoji-u18/`](modules/noto-emoji-u18/) | Zero-leak NoMount VFS module (`noto_emoji_u18 v2.057.2`) upgrading system & GMS `EmojiCompat` fonts to **Unicode 18.0** |
-| [`modules/dev-agy/`](modules/dev-agy/) | Zero-root Vector v2.2 Xposed companion app (`com.realme`) tailored strictly for `RMX3370_13.1.0.1100 (EX01)` |
-| [`scripts/`](scripts/) | One-command Windows tool bootstrap, Ubuntu WSL2 Clang 10 setup, and kernel build + KPM + AnyKernel3 packaging |
-| [`anykernel/`](anykernel/) | Image-only AnyKernel3 installer script with automatic AVB 2.0 `vbmeta*` disable (`flags |= 0x02`) |
-| [`tools/edl/`](tools/edl/) & [`edl/`](edl/) | Fast-polling (`0.15s`) Qualcomm EDL 9008 flasher (QPST `QSaharaServer` + `fh_loader`) and LUN 4 rescue XMLs |
-| [`fixes/`](fixes/) | Sensor orientation fix (`+x, -y, -z`) for inverted Z-axis / camera after CN (`21615`) → RU (`21619`) conversion |
-| [`stock/`](stock/) | Extracted stock `/proc/config.gz`, boot v2 header layout, and `mkbootimg.py` reference flags |
+Want newer emoji? The **Noto Emoji ZIP** is enough. To change rotation for one app or hide the navigation bar, choose **realme** instead. Each download works independently of the other two.
 
----
+[Check a file](#verify-a-download) · [Build from source](#building-from-source) · [Recovery](#flashing--recovery-notes) · [Get help](#contributing)
 
-## Modules
+| Download · [v1.0.0](https://github.com/hongphong5115/rmx3370_misc/releases/tag/v1.0.0) | What you get |
+| --- | --- |
+| **[Noto Emoji ZIP](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/noto-emoji-u18-nomount-v2.057.2.zip)**<br>`v2.057.2` | Unicode 18 fonts for Android, EmojiCompat, flags and older renderers. [See the four font files](modules/noto-emoji-u18/build_emoji.py). |
+| **[Core AIO ZIP](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/realme-aio-v2.0.1.zip)**<br>`v2.0.1` | A single profile that disables Soter, O1 Ultra Vision and Dolby Atmos together. [Review the profile](modules/realme-aio/profile/). |
+| **[realme APK](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/com.realme.apk)**<br>`com.realme` | Set separate actions for each swipe corner, change rotation and system bars per app, or let several apps play audio at once. [Open the app guide](modules/dev-agy/README.md). |
 
-All kernel-assisted modules use `skip_mount` + **NoMount v2.4.x** RAM-only VFS redirection — zero bind mounts, zero OverlayFS, and zero `resetprop` calls.
+### Before you install
 
-| Module | Artifact | Build Command |
-| :--- | :--- | :--- |
-| **realme_aio** (`v2.0.1`) | `realme-aio-v2.0.1.zip` | `python modules/realme-aio/build_aio.py` |
-| **noto_emoji_u18** (`v2.057.2`) | `noto-emoji-u18-nomount-v2.057.2.zip` | `python modules/noto-emoji-u18/build_emoji.py` |
-| **com.realme** (Vector Xposed) | `com.realme.apk` | `python modules/dev-agy/build.py` |
+- **Both ZIPs** need NoMount 2.4.x on a compatible kernel. They target Android 13 with realme UI 4.0.
+- **The APK** targets Vector 2.2 on the RU firmware `RMX3370_13.1.0.1100(EX01)`. Open its settings from the module manager. The launcher icon is hidden by default.
+- **Looking for the kernel?** The [kernel ZIP](https://github.com/hongphong5115/kernel_rmx3370/releases/latest) has its own release and checksum.
 
-Prebuilt release zips and `SHA256SUMS.txt` are published in [Releases](https://github.com/hongphong5115/rmx3370_misc/releases/latest).
+## Verify a download
 
----
+[Select the ZIP or APK in your browser](https://hongphong5115.github.io/rmx3370_misc/#verify). Your browser computes its SHA-256 locally and identifies the matching v1.0.0 package. If there is no match, do not install it.
 
-## Kernel Build Workflow
+<details>
+<summary>Check with Linux, WSL or Windows PowerShell</summary>
+
+Save [SHA256SUMS.txt](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/SHA256SUMS.txt) beside the files you downloaded.
+
+On Linux or WSL, check that each selected filename appears with `OK`.
+
+```sh
+sha256sum --ignore-missing -c SHA256SUMS.txt
+```
+
+In PowerShell, compare all 64 characters with the line for each filename.
 
 ```powershell
-# 1. Populate local Windows tools (platform-tools, AnyKernel3, mkbootimg, kpimg)
-powershell -ExecutionPolicy Bypass -File .\scripts\setup_tools.ps1
+Get-ChildItem -File -Path *.zip,*.apk | Get-FileHash -Algorithm SHA256
 ```
 
-```bash
-# 2. Setup Ubuntu 22.04 WSL2 toolchain (ZyC Clang 10.0.1) and clone kernel_rmx3370
-bash ./scripts/setup_wsl_toolchain.sh
+</details>
 
-# 3. Compile, patch with SukiSU kpimg v0xe00, and pack Image-only AnyKernel3 zip
-bash ./scripts/build_and_pack.sh
+## Building from source
+
+```sh
+git clone --depth 1 https://github.com/hongphong5115/rmx3370_misc.git
+cd rmx3370_misc
 ```
 
----
+For a module or APK, follow the [package build guide](modules/). The Python builders put their output in `out/`. You can compile the app tests without connecting a phone.
 
-## Flashing & Recovery Notes
+For a kernel ZIP, use the [Windows and WSL2 scripts](scripts/). They bring together the kernel source, toolchain and [AnyKernel3 installer](anykernel/). The [stock reference files](stock/) document one boot image layout.
 
-### TWRP F2FS Safety
+## Flashing & recovery notes
+
 > [!CAUTION]
-> Never write or `adb push` files to `/sdcard/` or `/data/` while booted in TWRP. Newer TWRP kernels create F2FS inodes with `i_extra_isize = 48`, which Android 13 Linux `4.19.157` rejects (`max: 36`, `EUCLEAN`).
+> Both EDL plans write partitions, including the one named `test`. The restore plan uses three vbmeta images with verification disabled. Keep the original partition images for your device. Writing the wrong layout can prevent the phone from booting.
 
-Always flash from RAM (`/tmp/`), clean TWRP folders, and unmount `/data` before rebooting:
+- **TWRP and F2FS.** A newer recovery can create files that Linux 4.19.157 cannot read. Avoid writing to `/data` or `/sdcard` from an incompatible recovery. The original setup used `/tmp` for temporary files.
+- **Qualcomm EDL 9008.** Compare the [partition plans](edl/) and [Windows requirements](tools/). The device-specific Firehose programmer and partition images are separate inputs.
+- **Upside-down camera after a region change.** The [sensor comparison](fixes/) shows which axes differ between the two `icm4x6xa` profiles. Check the sensor model before considering a calibration change.
 
-```powershell
-adb push .\out\kernel_rmx3370-rui4-4.19.157.zip /tmp/kernel.zip
-adb shell "twrp install /tmp/kernel.zip"
-adb shell "rm -rf /data/media/0/TWRP /data/recovery; sync; umount /data 2>/dev/null || umount -l /data 2>/dev/null || true"
-adb reboot
-```
+## Contributing
 
-### Qualcomm EDL 9008 Rescue
-Proprietary Sahara Firehose programmers are **not** distributed in this repository. Place your programmer at `tools/edl/prog_firehose_ddr4_fwupdate.elf` with QPST installed, then start polling **before** entering 9008 mode to beat the 10-second Sahara timeout:
+Tell us which package you used, the framework version, your ROM region and what happened. Include only the relevant log lines. [Send security reports privately](https://github.com/hongphong5115/rmx3370_misc/security/advisories/new).
 
-```powershell
-python .\tools\edl\edl_flash.py --search-path .\out\edl_flash --xml rawprogram_restore_stock.xml --reset
-```
+[Contribution guide](.github/CONTRIBUTING.md) · [Support](.github/SUPPORT.md) · [Code of conduct](.github/CODE_OF_CONDUCT.md) · [Security policy](.github/SECURITY.md)
 
-### CN (`21615`) → RU (`21619`) Inverted Sensor Fix
-If the accelerometer Z-axis reads `-9.89` face-up and Camera renders upside-down (`icm4x6xa`), back up `/mnt/vendor/persist/sensors/registry/registry/icm4x6xa_0_platform.orient`, replace it with `fixes/icm4x6xa_0_platform.orient.fixed` (`chown system:system`, `chmod 600`, `chcon u:object_r:vendor_persist_sensors_file:s0`), and reboot.
+## Credits & license
 
----
+This toolkit uses [NoMount](https://github.com/maxsteeel/nomount), [Google Noto Emoji](https://github.com/googlefonts/noto-emoji) and [AnyKernel3](https://github.com/osm0sis/AnyKernel3) alongside the [RMX3370 kernel](https://github.com/hongphong5115/kernel_rmx3370).
 
-## License
-
-Released under the [MIT License](LICENSE).
+The toolkit code is available under the [MIT License](LICENSE). Third-party fonts, utilities and kernel sources retain their respective licenses.
