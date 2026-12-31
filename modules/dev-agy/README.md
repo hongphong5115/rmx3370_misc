@@ -1,21 +1,36 @@
-# realme (`com.realme`)
+# realme for Vector
 
-Minimal, zero-root, zero-leak Xposed / Vector module tailored exclusively for **RMX3370RU (realme GT Neo 2) · realme UI 4.0 `RMX3370_13.1.0.1100(EX01)`**.
+Set a separate rotation rule for a video player, hide the navigation bar in a reader or assign a different shortcut to each bottom corner. These settings live in the `com.realme` module.
 
-## Features
-- **Gesture:** Independent left/right corner swipes, power long-press, Action Center search button (`OplusQSGlobalSearchHelper`), native Google Dock on RU (`VersionInfo#isRussianVersion`), dock size/position/scale, dock long-press, and native Circle to Search (`GoogleCtsHook`).
-- **System:** Multi-app concurrent audio focus (`MultiAudioHook`), GT Mode tile long-press -> Battery Saver, unlimited floating windows, and force all eligible apps to support Split-Screen & Floating Window (`WindowMultiTaskHook`).
-- **Display:** Independent Hide Status Bar / Hide Nav Bar + per-app rules + top-edge shade drag, OnePlus Red first clock digit (`#EB0028`) across StatusBar/QS/Lockscreen/AOD/Launcher widgets, About Device custom OTA card background via locked `OtaBgProvider`, collapse page dots & top gap, 4-way 180° rotation + per-app orientation overrides, and hidden launcher icon by default.
+**Target** &nbsp; realme GT Neo 2 (RMX3370RU) · realme UI 4.0 · `RMX3370_13.1.0.1100(EX01)`
 
-## Architecture & Security
-- **Zero `Settings.Global` leaks:** Config is stored strictly in Vector's isolated `xposedsharedprefs` (`MODE_WORLD_READABLE` -> `com_realme_prefs`). Live updates commit to disk and send a payload-free `com.realme.ACTION_RELOAD` ping so hooked processes re-read their own isolated `XSharedPreferences`.
-- **Zero GMS scope:** `xposed_scope` targets only `android`, `com.android.systemui`, `com.android.launcher`, `com.android.settings`, `com.google.android.googlequicksearchbox` (plus self `com.realme`).
-- **Locked `OtaBgProvider`:** Requires `WRITE_SECURE_SETTINGS` plus runtime caller UID + `com.android.settings` check.
+[Download the APK](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/com.realme.apk) · [Check SHA-256](https://hongphong5115.github.io/rmx3370_misc/#verify) · [All packages](../../README.md#packages) · [Tiếng Việt](../../README.vi.md)
 
-## Build & Test
-```bash
-set ANDROID_BUILD_TOOLS=C:\Users\phong\Documents\Antigravity\Android\build_tools
-python build.py
-python tools/run_tests.py
+## Where are the settings?
+
+Open **realme** in the Vector module manager and choose the module’s settings. The [manifest](app/AndroidManifest.xml) disables the launcher shortcut by default, so the app can be installed without appearing in the app drawer.
+
+| Section | Controls |
+| --- | --- |
+| Gesture | Left and right swipe shortcuts, long presses on the power button and dock, search button actions |
+| System | Concurrent audio, the GT tile shortcut, split screen and floating windows |
+| Display | Per-app rotation and system bars, clock color, launcher spacing and the About device card |
+
+For an app-specific rule, check the global setting and the app override together. Change one setting at a time so you can identify the cause of a regression.
+
+## Scope and permissions
+
+The [declared scope](app/res/values/arrays.xml) includes Android, System UI, the launcher, Settings and the Google app. The manifest requests package visibility and declares the settings activity and card image provider. See [configuration](app/src/com/realme/config/), [settings screens](app/src/com/realme/ui/) and [framework integration](app/src/com/realme/xposed/).
+
+## Build and test
+
+Follow the [module build guide](../README.md) for the JDK, SDK and Xposed API prerequisites. From the repository root, run the following commands.
+
+```sh
+python3 modules/dev-agy/build.py
+python3 modules/dev-agy/tools/run_tests.py --compile-only
 ```
-Outputs signed APK to `../../out/com.realme.apk`.
+
+The default output is `out/com.realme.apk`. The second command compiles the [tests](tests/) without running them on a phone. Running the test script without `--compile-only` transfers the test DEX to the selected ADB device and executes it there.
+
+[Support](../../.github/SUPPORT.md) · [Report a security issue](../../.github/SECURITY.md) · [MIT License](LICENSE)
