@@ -4,7 +4,7 @@ Set a separate rotation rule for a video player, hide the navigation bar in a re
 
 **Target** &nbsp; realme GT Neo 2 (RMX3370RU) · realme UI 4.0 · `RMX3370_13.1.0.1100(EX01)`
 
-[Download the APK](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/com.realme.apk) · [Check SHA-256](https://hongphong5115.github.io/rmx3370_misc/#verify) · [All packages](../../README.md#packages) · [Tiếng Việt](../../README.vi.md)
+[Download the APK](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/com.realme.apk) · [Check SHA-256](../../docs/VERIFY.md) · [All packages](../../README.md#packages)
 
 ## Where are the settings?
 
