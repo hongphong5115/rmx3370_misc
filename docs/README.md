@@ -12,6 +12,7 @@
 | Verify a download | [SHA-256 on Windows, Linux and macOS](VERIFY.md) |
 | Check a dependency or credit | [Upstream projects](../THIRD-PARTY-NOTICES.md) |
 | Report a compiler error | [Build report](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=build_report.yml) |
+| Check a commit before tagging | [CI](https://github.com/hongphong5115/rmx3370_misc/actions/workflows/ci.yml), [CodeQL](https://github.com/hongphong5115/rmx3370_misc/actions/workflows/codeql.yml) and [required checks](../.github/RELEASING.md#before-creating-a-tag) |
 | Prepare the next release | [Release checklist](../.github/RELEASING.md) |
 
 [Get help](../.github/SUPPORT.md) · [Contribute](../.github/CONTRIBUTING.md) · [Report a vulnerability](../.github/SECURITY.md)
