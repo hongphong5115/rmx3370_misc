@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        English or Tiếng Việt. Use [private reporting](https://github.com/hongphong5115/rmx3370_misc/security/advisories/new) for vulnerabilities. Remove personal data and device identifiers.
+        Use [private reporting](https://github.com/hongphong5115/rmx3370_misc/security/advisories/new) for vulnerabilities. Remove personal data and device identifiers.
   - type: dropdown
     id: area
     attributes:
@@ -16,7 +16,7 @@ body:
         - Vector app
         - Kernel tooling
         - Recovery or sensors
-        - Documentation or website
+        - Documentation
         - Other
     validations:
       required: true

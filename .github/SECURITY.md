@@ -2,7 +2,7 @@
 
 **[Report a vulnerability privately](https://github.com/hongphong5115/rmx3370_misc/security/advisories/new)** · [GitHub Security](https://github.com/hongphong5115/rmx3370_misc/security)
 
-Vui lòng [báo riêng cho chủ dự án](https://github.com/hongphong5115/rmx3370_misc/security/advisories/new) nếu lỗi có thể làm lộ dữ liệu, ảnh hưởng quyền truy cập hoặc gây hại cho thiết bị. Đừng đăng thông tin nhạy cảm lên Issues.
+If a bug could expose data, grant unintended access or damage a device, use the private form above. Keep sensitive details out of public issues.
 
 ## What to report here
 

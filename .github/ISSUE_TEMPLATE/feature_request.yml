@@ -4,7 +4,7 @@ title: "[Idea] "
 body:
   - type: markdown
     attributes:
-      value: English or Tiếng Việt. Please describe one use case per issue.
+      value: Please describe one use case per issue.
   - type: textarea
     id: need
     attributes:

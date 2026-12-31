@@ -1,6 +1,6 @@
 # Contributing to RMX3370 Toolkit
 
-Bug reports, documentation corrections and focused patches are welcome in English or Vietnamese. Please read the [code of conduct](CODE_OF_CONDUCT.md) and use [private reporting](SECURITY.md) for security issues.
+Bug reports, documentation corrections and focused patches are welcome. Please read the [code of conduct](CODE_OF_CONDUCT.md) and use [private reporting](SECURITY.md) for security issues.
 
 ## Choose a starting point
 
@@ -23,6 +23,6 @@ For a ZIP change, rebuild the affected package and inspect its contents. For app
 
 ## Send the pull request
 
-Explain the behavior before and after, link the issue and list the checks you completed. Label anything untested, including hardware. For README or Pages edits, verify relative links, both languages and narrow screens. Update stale filenames and checksums together when documenting a release.
+Explain the behavior before and after, link the issue and list the checks you completed. Label anything untested, including hardware. For documentation changes, check links and keep translations in sync. Update stale filenames and checksums together when documenting a release.
 
 [Get support](SUPPORT.md) · [Return to the project](../README.md)

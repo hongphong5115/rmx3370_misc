@@ -1,6 +1,6 @@
 # Code of conduct
 
-People working on RMX3370 Toolkit have different devices, languages and levels of experience. Questions in English and Vietnamese are welcome.
+People working on RMX3370 Toolkit have different devices, languages and levels of experience.
 
 ## Working together
 
