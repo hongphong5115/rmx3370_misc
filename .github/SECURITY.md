@@ -10,17 +10,17 @@ This repository covers the companion modules, app, packaging scripts, recovery u
 
 Start with the [latest published release](https://github.com/hongphong5115/rmx3370_misc/releases/latest) or a specific commit on `main`. For an older version, give its exact tag and say whether newer builds are affected if already known. No long-term maintenance or response deadline is guaranteed.
 
-## A useful private report
+## What to include
 
 1. Identify the affected file, version or commit and the scope of the impact.
 2. Give the model, firmware region and build if relevant. For a downloaded file, include its name and SHA-256.
 3. Describe the expected behavior, the observed result and safe steps to confirm the issue. Stop before any step that risks data loss.
 4. Remove serial numbers, IMEIs, tokens, account details, credentials, signing material and unrelated log lines.
 
-If the form is unavailable, sign in and check the [Security tab](https://github.com/hongphong5115/rmx3370_misc/security). You can ask the maintainer for a private contact in a public issue without disclosing any technical details. For routine regressions use the [bug report](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=bug_report.yml).
+If the form is unavailable, sign in and check the [Security tab](https://github.com/hongphong5115/rmx3370_misc/security). You can ask the maintainer for a private contact in a public issue without disclosing any technical details. For an ordinary bug, use the [bug report](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=bug_report.yml).
 
-## Device and release boundaries
+## Device and download checks
 
-Module ZIPs, the Vector APK and recovery tools have different privileges. Review the [installer](../anykernel/) and [partition plans](../edl/) before evaluating a device change. Neither a rewrite of persistent sensor data nor an EDL operation is a routine diagnostic.
+Module ZIPs, the Vector APK and recovery tools have different privileges. Review the [installer](../anykernel/) and [partition plans](../edl/) before evaluating a device change. Do not rewrite sensor data or run an EDL plan just to collect a diagnostic log.
 
-A matching hash confirms agreement with the published checksum. It cannot certify the publisher or guarantee compatibility. Do not use a file with an unexpected digest.
+[Verify the download](https://github.com/hongphong5115/rmx3370_misc/blob/main/docs/VERIFY.md) before installation. A matching checksum confirms that the file matches the published bytes. Check device compatibility separately. If the checksum differs, do not install the file.

@@ -1,6 +1,7 @@
 name: Bug report
-description: Report a module, app, build or tooling problem.
+description: Report a problem with a module, the Vector app or a recovery reference.
 title: "[Bug] "
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
@@ -14,7 +15,7 @@ body:
         - Core AIO
         - Noto Emoji
         - Vector app
-        - Kernel tooling
+        - Kernel packaging tools
         - Recovery or sensors
         - Documentation
         - Other
@@ -30,15 +31,15 @@ body:
   - type: input
     id: environment
     attributes:
-      label: Device or build environment
-      description: Include the full firmware and region, or the host OS and tool versions. Leave out serial numbers.
+      label: Device and software
+      description: Include the model, full firmware and ROM region. Omit serial numbers and account details.
     validations:
       required: true
   - type: textarea
     id: behavior
     attributes:
       label: What did you expect and what happened?
-      description: Note the last working version if known.
+      description: If this worked before, include the last working version.
     validations:
       required: true
   - type: textarea
@@ -51,5 +52,5 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: Relevant redacted log lines
+      label: Relevant log lines with personal information removed
       render: text

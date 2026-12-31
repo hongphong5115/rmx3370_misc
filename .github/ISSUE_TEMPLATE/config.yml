@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Ask a question
+    url: https://github.com/hongphong5115/rmx3370_misc/discussions/categories/q-a
+    about: Ask about package selection, setup or app settings.
   - name: Report a vulnerability privately
     url: https://github.com/hongphong5115/rmx3370_misc/security/advisories/new
     about: Send sensitive details to the maintainer through GitHub Security.

@@ -1,0 +1,52 @@
+name: Build failure
+description: Report a compiler, dependency or packaging error.
+title: "[Build] "
+labels: ["build", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [module build guide](https://github.com/hongphong5115/rmx3370_misc/tree/main/modules) or [Windows and WSL instructions](https://github.com/hongphong5115/rmx3370_misc/tree/main/scripts) first. For vulnerabilities, use [private reporting](https://github.com/hongphong5115/rmx3370_misc/security/advisories/new).
+  - type: dropdown
+    id: target
+    attributes:
+      label: What were you building?
+      options:
+        - Core AIO ZIP
+        - Noto Emoji ZIP
+        - Vector APK
+        - Vector tests
+        - Kernel ZIP on Windows or WSL
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Source tag or commit
+      placeholder: "v1.0.0 or a commit SHA"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Build environment
+      description: Include the host OS and relevant Python, JDK, Android SDK or WSL versions.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Failing command or workflow step
+      description: Remove tokens, private paths and signing information.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: first-error
+    attributes:
+      label: First error
+      description: Include just enough surrounding lines to show where the failure started.
+      render: text
+    validations:
+      required: true
