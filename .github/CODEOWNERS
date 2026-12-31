@@ -1,0 +1,15 @@
+# GitHub configuration and release review
+/.github/CODEOWNERS @hongphong5115
+/.github/ISSUE_TEMPLATE/ @hongphong5115
+/.github/PULL_REQUEST_TEMPLATE.md @hongphong5115
+/.github/release.yml @hongphong5115
+/.github/RELEASING.md @hongphong5115
+
+# Packaging inputs and publishing scripts
+/anykernel/anykernel.sh @hongphong5115
+/scripts/build_and_pack.sh @hongphong5115
+/modules/realme-aio/build_aio.py @hongphong5115
+/modules/realme-aio/module.prop @hongphong5115
+/modules/noto-emoji-u18/build_emoji.py @hongphong5115
+/modules/noto-emoji-u18/module.prop @hongphong5115
+/modules/dev-agy/build.py @hongphong5115
