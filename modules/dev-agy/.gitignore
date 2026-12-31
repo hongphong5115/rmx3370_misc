@@ -1,0 +1,27 @@
+# Build & release artifacts
+build/
+build_tools/
+dist/
+*.apk
+*.idsig
+*.dex
+*.class
+*.keystore
+*.jks
+
+# Sibling standalone repositories & personal backups/logs
+kpm_hide_getpriority/
+zygote_heap_scrub/
+backups/
+Xperia/
+*.log
+*.img
+*.zip
+
+# Python & IDE
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

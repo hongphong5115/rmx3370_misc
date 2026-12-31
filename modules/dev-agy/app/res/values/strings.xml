@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">realme</string>
+    <string name="xposed_description">Tweaks</string>
+    <string name="btn_restore">Restore</string>
+    <string name="sec_gestures">Gesture</string>
+    <string name="sec_system">System</string>
+    <string name="sec_display">Display</string>
+    <string name="feat_corner_left">Swipe left</string>
+    <string name="feat_corner_right">Swipe right</string>
+    <string name="feat_power_long">Hold power</string>
+    <string name="feat_qs_search">Search button</string>
+    <string name="feat_dock_search_long">Hold Google dock</string>
+    <string name="feat_multi_audio">Audio focus</string>
+    <string name="feat_gt_long_press">Hold GT energy saving</string>
+    <string name="feat_multi_float">Float window</string>
+    <string name="feat_force_all_multiwindow">All apps split &amp; float</string>
+    <string name="feat_hide_status">Hide status bar</string>
+    <string name="feat_hide_nav">Hide nav bar</string>
+    <string name="feat_per_app">Per-app bars</string>
+    <string name="feat_red_first_clock_digit">Red clock digit</string>
+    <string name="feat_ota_card_bg">OTA card bg</string>
+    <string name="feat_collapse_page_indicator">Collapse page dots</string>
+    <string name="feat_collapse_top_gap">Collapse top gap</string>
+    <string name="feat_dock_search_geom">Google dock size</string>
+    <string name="feat_rotation_suggestion_180">4-way rotation (180°)</string>
+    <string name="feat_per_app_rotation">Per-app rotation</string>
+    <string name="feat_hide_launcher_icon">Hide app icon</string>
+    <string name="restore_title">Restore defaults</string>
+    <string name="restore_msg">Reset all realme (com.realme) Xposed settings to defaults?</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_confirm">Reset</string>
+    <string name="search_hint">Search…</string>
+</resources>
