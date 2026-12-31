@@ -1,5 +1,7 @@
 # Local WSL2 image, build outputs, stock binary dumps, and external tools
 wsl/
+# Keep device-specific images and unpacked partitions local. Only the
+# reference metadata under stock/ belongs in review.
 out/
 stock/*.img
 stock/unpacked/
