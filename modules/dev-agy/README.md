@@ -2,6 +2,8 @@
 
 Set a separate rotation rule for a video player, hide the navigation bar in a reader or assign a different shortcut to each bottom corner. These settings live in the `com.realme` module.
 
+**App version** &nbsp; 1.3.0 (`com.realme`, version code `130`) · **Framework** &nbsp; Vector 2.2
+
 **Target** &nbsp; realme GT Neo 2 (RMX3370RU) · realme UI 4.0 · `RMX3370_13.1.0.1100(EX01)`
 
 [Download the APK](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/com.realme.apk) · [Check SHA-256](../../docs/VERIFY.md) · [All packages](../../README.md#packages)
