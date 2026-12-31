@@ -1,27 +1,19 @@
-<p align="center">
-  <a href="https://hongphong5115.github.io/rmx3370_misc/vi.html"><img src="docs/assets/banner.svg" width="100%" alt="RMX3370 Toolkit · realme GT Neo 2 · bitra"></a>
-</p>
+# RMX3370 Toolkit
 
-<p align="center">
-  <strong>Mô-đun, ứng dụng tùy chỉnh và công cụ đóng gói cho realme GT Neo 2.</strong><br>
-  <a href="https://hongphong5115.github.io/rmx3370_misc/vi.html"><strong>Xem tài liệu →</strong></a> &nbsp;·&nbsp; <a href="https://github.com/hongphong5115/rmx3370_misc/releases/latest">Bản mới nhất</a> &nbsp;·&nbsp; <a href="https://github.com/hongphong5115/kernel_rmx3370/blob/main/README.vi.md">RMX3370 Kernel</a>
-</p>
+[English](README.md) · **Tiếng Việt**
 
-<p align="center">
-  <a href="https://github.com/hongphong5115/rmx3370_misc/releases/latest"><img src="https://img.shields.io/github/v/release/hongphong5115/rmx3370_misc?label=release&amp;color=b7a6ff&amp;style=flat-square&amp;labelColor=242935" alt="Release"></a>
-  <a href="https://github.com/hongphong5115/rmx3370_misc/tree/main/modules"><img src="https://img.shields.io/badge/Android-13-96e5c3?logo=android&amp;logoColor=white&amp;style=flat-square&amp;labelColor=242935" alt="Android 13"></a>
-  <a href="modules/dev-agy/README.md"><img src="https://img.shields.io/badge/realme_UI-4.0-b7a6ff?label=realme%20UI&amp;style=flat-square&amp;labelColor=242935" alt="realme UI 4.0"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ccd5e1?label=license&amp;style=flat-square&amp;labelColor=242935" alt="MIT"></a>
-</p>
+<a href="https://github.com/hongphong5115/rmx3370_misc/releases/latest"><img src="https://img.shields.io/github/v/release/hongphong5115/rmx3370_misc?label=release&amp;color=2878b5&amp;style=flat-square&amp;labelColor=242935" alt="Release"></a>
+<a href="https://github.com/hongphong5115/rmx3370_misc/tree/main/modules"><img src="https://img.shields.io/badge/Android-13-4c8b6e?logo=android&amp;logoColor=white&amp;style=flat-square&amp;labelColor=242935" alt="Android 13"></a>
+<a href="modules/dev-agy/README.md"><img src="https://img.shields.io/badge/realme_UI-4.0-2878b5?label=realme%20UI&amp;style=flat-square&amp;labelColor=242935" alt="realme UI 4.0"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-677484?label=license&amp;style=flat-square&amp;labelColor=242935" alt="MIT"></a>
 
-<p align="center">
-  <a href="README.md">English</a> · <strong>Tiếng Việt</strong> &nbsp; / &nbsp; <a href="https://github.com/hongphong5115/rmx3370_misc/issues/new?template=bug_report.yml">Báo lỗi</a> · <a href="https://github.com/hongphong5115/rmx3370_misc/issues/new?template=feature_request.yml">Đề xuất tính năng</a>
-</p>
+Hai mô-đun NoMount và một ứng dụng Vector cho **realme GT Neo 2** (`RMX3370`, `bitra`). Bạn có thể cài riêng từng gói. Kho mã nguồn còn có bộ công cụ đóng gói kernel trên Windows và WSL.
 
+**[Bản phát hành mới nhất](https://github.com/hongphong5115/rmx3370_misc/releases/latest)** · [RMX3370 Kernel](https://github.com/hongphong5115/kernel_rmx3370/blob/main/README.vi.md) · [Báo lỗi](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=bug_report.yml) · [Đề xuất tính năng](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=feature_request.yml)
 
 ## Chọn gói cần tải
 
-Nếu chỉ muốn đổi bộ emoji, bạn chỉ cần tải **Noto Emoji**. Nếu muốn khóa chiều xoay màn hình theo từng ứng dụng hoặc ẩn thanh điều hướng, hãy chọn **realme APK**. Ba gói này dùng độc lập với nhau.
+Chọn **Noto Emoji** nếu bạn muốn cập nhật emoji. Chọn **realme APK** để chỉnh chiều xoay hoặc thanh điều hướng theo từng ứng dụng. **Core AIO** áp dụng cùng lúc cả ba thay đổi trong cấu hình.
 
 [Kiểm tra tệp](#kiểm-tra-tệp) · [Biên dịch](#biên-dịch) · [Khôi phục](#khôi-phục) · [Hỗ trợ](#đóng-góp)
 
@@ -37,28 +29,21 @@ Nếu chỉ muốn đổi bộ emoji, bạn chỉ cần tải **Noto Emoji**. N�
 - **Ứng dụng realme** dành cho Vector 2.2 trên ROM RU `RMX3370_13.1.0.1100(EX01)`. Biểu tượng ứng dụng mặc định bị ẩn. Hãy mở phần cài đặt từ trình quản lý mô-đun.
 - Nếu bạn cần **kernel**, hãy tải [ZIP kernel và mã kiểm tra tương ứng](https://github.com/hongphong5115/kernel_rmx3370/releases/latest) ở trang phát hành riêng.
 
+### Xem thử Noto Emoji
+
+<a href="https://github.com/googlefonts/noto-emoji/releases/tag/v2026-09-24-unicode18_0"><img align="right" width="84" alt="Noto Emoji, khuôn mặt nứt" src="https://raw.githubusercontent.com/googlefonts/noto-emoji/v2026-09-24-unicode18_0/2D/svg/emoji_u1faeb.svg"></a>
+
+Hình bên phải là [mẫu gốc của Google Noto](https://github.com/googlefonts/noto-emoji/blob/v2026-09-24-unicode18_0/2D/svg/emoji_u1faeb.svg) cho *cracking face*, một biểu tượng mới trong [Unicode Emoji 18.0](https://unicode.org/emoji/charts-18.0/emoji-released.html).
+
+Hãy sao chép **🫫** (`U+1FAEB`) vào ứng dụng bạn muốn kiểm tra. Nếu chỉ thấy ô vuông, ứng dụng hoặc phông chữ có thể chưa hỗ trợ ký tự này. Ứng dụng có bộ emoji riêng có thể hiển thị hình khác.
+
+<br clear="right">
+
 ## Kiểm tra tệp
 
-[Chọn ZIP hoặc APK trên trang kiểm tra](https://hongphong5115.github.io/rmx3370_misc/vi.html#verify). Trình duyệt tính SHA-256 ngay trên máy và cho biết tệp khớp với gói nào trong bản v1.0.0. Nếu không khớp, hãy dừng cài đặt.
+Đối chiếu mã SHA-256 của từng tệp ZIP hoặc APK với dòng tương ứng trong [SHA256SUMS.txt](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/SHA256SUMS.txt). Nếu mã không khớp, hãy dừng cài đặt.
 
-<details>
-<summary>Kiểm tra bằng PowerShell, Linux hoặc WSL</summary>
-
-Lưu [SHA256SUMS.txt](https://github.com/hongphong5115/rmx3370_misc/releases/download/v1.0.0/SHA256SUMS.txt) vào cùng thư mục với các gói đã tải.
-
-Trong PowerShell, chạy lệnh sau và so sánh đủ 64 ký tự với dòng tương ứng của từng tệp.
-
-```powershell
-Get-ChildItem -File -Path *.zip,*.apk | Get-FileHash -Algorithm SHA256
-```
-
-Trên Linux hoặc WSL, kiểm tra xem từng tệp bạn tải có được đánh dấu `OK` hay không.
-
-```sh
-sha256sum --ignore-missing -c SHA256SUMS.txt
-```
-
-</details>
+[Cách kiểm tra tệp trên Windows, Linux và macOS](docs/vi/VERIFY.md)
 
 ## Biên dịch
 
@@ -82,9 +67,9 @@ Nếu muốn tạo ZIP kernel, hãy xem [quy trình dành cho Windows và WSL2](
 
 ## Đóng góp
 
-Khi báo lỗi, hãy ghi rõ tên gói, phiên bản framework, vùng ROM và hiện tượng gặp phải. Chỉ trích những dòng nhật ký liên quan và ẩn thông tin cá nhân. [Báo riêng lỗi bảo mật](https://github.com/hongphong5115/rmx3370_misc/security/advisories/new).
+Khi báo lỗi, hãy ghi rõ tên gói, phiên bản framework, vùng ROM và hiện tượng gặp phải. Chỉ gửi những dòng nhật ký liên quan sau khi đã ẩn thông tin cá nhân. [Báo riêng lỗi bảo mật](https://github.com/hongphong5115/rmx3370_misc/security/advisories/new).
 
-[Hướng dẫn đóng góp](.github/CONTRIBUTING.md) · [Hỗ trợ](.github/SUPPORT.md) · [Quy tắc ứng xử](.github/CODE_OF_CONDUCT.md) · [Chính sách bảo mật](.github/SECURITY.md)
+[Hướng dẫn đóng góp](docs/vi/CONTRIBUTING.md) · [Hỗ trợ](docs/vi/SUPPORT.md) · [Quy tắc ứng xử](docs/vi/CODE_OF_CONDUCT.md) · [Chính sách bảo mật](docs/vi/SECURITY.md)
 
 ## Nguồn và giấy phép
 
