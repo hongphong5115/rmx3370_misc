@@ -5,8 +5,11 @@ set -euo pipefail
 export ANDROID_JAR="$ANDROID_HOME/platforms/android-33/android.jar"
 tools="$ANDROID_HOME/build-tools/34.0.0"
 if [[ ! -s "$ANDROID_JAR" || ! -x "$tools/aapt2" ]]; then
-  sdkmanager "platforms;android-33" "build-tools;34.0.0"
+  "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" \
+    "platforms;android-33" "build-tools;34.0.0"
 fi
+test -s "$ANDROID_JAR"
+test -x "$tools/aapt2"
 
 # Match the local SDK layout supported by the project's build.py.
 export ANDROID_BUILD_TOOLS="$RUNNER_TEMP/build_tools"
