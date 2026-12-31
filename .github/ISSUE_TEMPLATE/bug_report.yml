@@ -1,0 +1,55 @@
+name: Bug report
+description: Report a module, app, build or tooling problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Tiếng Việt. Use [private reporting](https://github.com/hongphong5115/rmx3370_misc/security/advisories/new) for vulnerabilities. Remove personal data and device identifiers.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Core AIO
+        - Noto Emoji
+        - Vector app
+        - Kernel tooling
+        - Recovery or sensors
+        - Documentation or website
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Release or commit
+      placeholder: "Package name and version or commit SHA"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device or build environment
+      description: Include the full firmware and region, or the host OS and tool versions. Leave out serial numbers.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What did you expect and what happened?
+      description: Note the last working version if known.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps or context
+      description: Describe what already happened. Do not repeat an unsafe operation to collect logs.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant redacted log lines
+      render: text

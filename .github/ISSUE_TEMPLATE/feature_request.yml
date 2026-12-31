@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose a change to RMX3370 Toolkit or its documentation.
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: English or Tiếng Việt. Please describe one use case per issue.
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: Explain the current limitation and who encounters it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: What should change?
+      description: How would you tell that the change works?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Compatibility and alternatives
+      description: Include the package, framework and firmware if relevant.

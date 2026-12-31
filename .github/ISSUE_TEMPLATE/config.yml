@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/hongphong5115/rmx3370_misc/security/advisories/new
+    about: Send sensitive details to the maintainer through GitHub Security.
+  - name: RMX3370 kernel
+    url: https://github.com/hongphong5115/kernel_rmx3370/issues
+    about: Report Linux kernel issues and boot regressions here.
