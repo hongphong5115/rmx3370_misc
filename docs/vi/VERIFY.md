@@ -41,3 +41,9 @@ shasum -a 256 realme-aio-v2.0.1.zip
 Nếu mã không khớp, hãy dừng cài đặt. Kiểm tra phiên bản và tên tệp rồi tải lại. Nếu kết quả vẫn khác, gửi cả hai mã trong [báo cáo lỗi](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=bug_report.yml).
 
 Mã trùng khớp chỉ cho biết tệp giống với bản đã công bố. Hãy kiểm tra thêm [yêu cầu của từng gói](../../README.vi.md#trước-khi-cài).
+
+## Đối chiếu bản tự biên dịch
+
+Mã kiểm tra đã công bố áp dụng cho tệp tải từ bản phát hành. Khi tự đóng gói, bạn có thể thu được mã ZIP khác dù từng tệp sau khi giải nén đều trùng khớp. Chẳng hạn, zlib và zlib-ng nén cùng dữ liệu theo hai cách khác nhau. Hãy đối chiếu danh sách, quyền truy cập và SHA-256 của từng tệp đã giải nén.
+
+[CI](../../modules/#what-ci-runs) ký APK bằng khóa thử tạm thời nên mã của APK cũng khác. Với tệp tải về, luôn kiểm tra theo mã của đúng bản phát hành.

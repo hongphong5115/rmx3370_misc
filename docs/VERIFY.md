@@ -41,3 +41,9 @@ shasum -a 256 realme-aio-v2.0.1.zip
 If the hash differs, do not install the file. Confirm the version and filename, then download a fresh copy. If the mismatch persists, include both hashes in a [bug report](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=bug_report.yml).
 
 A match shows that the bytes agree with the published checksum. Check the [package requirements](../README.md#before-you-install) separately.
+
+## Comparing a local build
+
+The published checksums apply to files downloaded from the release. A local build can produce a different ZIP hash even when every extracted file matches. For example, zlib and zlib-ng compress the same files differently. Compare the file list, permissions and SHA-256 of each extracted file when checking a rebuild.
+
+The [CI build](../modules/#what-ci-runs) signs the APK with a temporary debug key. Expect a different APK hash. Always verify downloads against the checksum from the same release.
