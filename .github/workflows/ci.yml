@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: Documentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check guides, local links and download references
+        run: |
+          python3 -m venv "$RUNNER_TEMP/docs"
+          "$RUNNER_TEMP/docs/bin/pip" install --only-binary=:all: --require-hashes -r .github/ci/requirements.txt
+          "$RUNNER_TEMP/docs/bin/python" .github/ci/check_docs.py
+      - name: Validate GitHub configuration and workflow syntax
+        run: |
+          ruby -ryaml -e 'ARGV.each { |path| YAML.safe_load_file(path) }' .github/*.yml .github/ISSUE_TEMPLATE/*.yml
+          curl -fsSL --retry 4 --retry-all-errors -o "$RUNNER_TEMP/actionlint.tar.gz" \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -shellcheck="" -pyflakes="" .github/workflows/*.yml
+
+  modules:
+    name: NoMount modules
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Python, shell scripts and XML
+        run: |
+          python3 -m compileall -q modules
+          for file in scripts/*.sh; do bash -n "$file"; done
+          sh -n anykernel/anykernel.sh
+          python3 - <<'PY'
+          import subprocess
+          from xml.etree import ElementTree
+          paths = subprocess.check_output(["git", "ls-files", "-z", "*.xml"]).decode().split("\0")
+          for path in filter(None, paths):
+              ElementTree.parse(path)
+          PY
+      - name: Parse PowerShell scripts without running them
+        shell: pwsh
+        run: |
+          foreach ($file in Get-ChildItem -Path scripts -Filter *.ps1) {
+            $issues = $null
+            $null = [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$null, [ref]$issues)
+            if ($issues.Count) { throw ($issues -join [Environment]::NewLine) }
+          }
+      - name: Build Core AIO and Noto Emoji
+        run: |
+          python3 modules/realme-aio/build_aio.py
+          python3 modules/noto-emoji-u18/build_emoji.py
+          zips=(out/*.zip)
+          test "${#zips[@]}" -eq 2
+          for file in "${zips[@]}"; do unzip -tq "$file"; done
+
+  app:
+    name: Vector APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build and verify the debug APK and run JVM tests
+        run: bash .github/ci/test-app.sh

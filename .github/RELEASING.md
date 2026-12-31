@@ -2,6 +2,16 @@
 
 The tag identifies the collection. For example, Toolkit v1.0.0 contains Core AIO 2.0.1, Noto Emoji 2.057.2 and realme 1.3.0. See [v1.0.0](https://github.com/hongphong5115/rmx3370_misc/releases/tag/v1.0.0) for an example.
 
+## Before creating a tag
+
+[CI](https://github.com/hongphong5115/rmx3370_misc/actions/workflows/ci.yml) runs on pull requests to `main`, pushes to `main` and manual runs. Open the run for the **exact commit** you intend to tag. The [tag rule](https://github.com/hongphong5115/rmx3370_misc/rules/30991809) requires **Documentation**, **NoMount modules** and **Vector APK** for `v*` tags. On another branch, select **Run workflow** in CI and choose that branch before tagging.
+
+CI builds both NoMount ZIPs and checks their contents. It also verifies a debug-signed APK, compiles the test DEX and runs `ConfigDataTest` and `PolicyTest` on the JVM. Keep release signing keys off the runner.
+
+The documentation check validates local links, headings, GitHub configuration and the download names and SHA-256 entries in both languages. Keep the guides pointed at the current public release until the new downloads are available.
+
+[CodeQL](https://github.com/hongphong5115/rmx3370_misc/actions/workflows/codeql.yml) scans Java, Python and GitHub Actions on the same events and once a week. Review the [security results](https://github.com/hongphong5115/rmx3370_misc/security/code-scanning) separately. [Dependabot](dependabot.yml) proposes weekly updates for actions and the Markdown parser. Review the Xposed API JAR, the JVM test dependency and the Noto font pins separately.
+
 ## Check the build
 
 1. Decide which packages changed. Read each ZIP version from its `module.prop` and the APK version from the built manifest. Keep those versions separate from the collection tag and the required framework version.

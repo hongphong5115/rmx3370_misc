@@ -4,6 +4,9 @@
 /.github/PULL_REQUEST_TEMPLATE.md @hongphong5115
 /.github/release.yml @hongphong5115
 /.github/RELEASING.md @hongphong5115
+/.github/dependabot.yml @hongphong5115
+/.github/ci/ @hongphong5115
+/.github/workflows/ @hongphong5115
 
 # Packaging inputs and publishing scripts
 /anykernel/anykernel.sh @hongphong5115

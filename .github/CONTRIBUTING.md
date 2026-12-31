@@ -23,6 +23,13 @@ git diff --cached --check
 
 For a ZIP change, rebuild the affected package and inspect its contents. For app changes, say which tests you compiled and which you ran. For XML and installer changes, list every affected partition and explain the assumptions. A documentation change requires no device writes.
 
+[CI](https://github.com/hongphong5115/rmx3370_misc/actions/workflows/ci.yml) checks **Documentation**, **NoMount modules** and **Vector APK** on pull requests. [CodeQL](https://github.com/hongphong5115/rmx3370_misc/actions/workflows/codeql.yml) reports security findings separately. To check the project guides locally, use Python 3.10 or later in a virtual environment. Stage any new files first so Git can resolve links to them.
+
+```sh
+python -m pip install --only-binary=:all: --require-hashes -r .github/ci/requirements.txt
+python .github/ci/check_docs.py
+```
+
 ## Send the pull request
 
 Explain the behavior before and after, link the issue and list the checks you completed. Mention anything you could not test, including device behavior. For documentation changes, check links and keep translations in sync. Update stale filenames and checksums together when documenting a release.
