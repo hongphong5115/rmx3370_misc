@@ -27,4 +27,4 @@ Với gói ZIP, hãy tạo lại gói và kiểm tra nội dung. Với ứng d�
 
 Mô tả hành vi trước và sau thay đổi, liên kết issue liên quan và liệt kê những gì đã kiểm tra. Ghi rõ các phần chưa thử, kể cả trên thiết bị thật. Khi sửa tài liệu, kiểm tra đường dẫn và cập nhật bản dịch. Khi cập nhật bản phát hành, đối chiếu cả tên tệp lẫn mã kiểm tra.
 
-[Hỗ trợ](SUPPORT.md)
+[Báo lỗi biên dịch](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=build_report.yml) · [Hỏi đáp](https://github.com/hongphong5115/rmx3370_misc/discussions/categories/q-a) · [Hỗ trợ](SUPPORT.md)
