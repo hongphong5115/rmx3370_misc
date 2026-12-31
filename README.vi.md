@@ -3,6 +3,8 @@
 [English](README.md) · **Tiếng Việt**
 
 <a href="https://github.com/hongphong5115/rmx3370_misc/releases/latest"><img src="https://img.shields.io/github/v/release/hongphong5115/rmx3370_misc?label=release&amp;color=2878b5&amp;style=flat-square&amp;labelColor=242935" alt="Release"></a>
+<a href="https://github.com/hongphong5115/rmx3370_misc/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/hongphong5115/rmx3370_misc/ci.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;labelColor=242935" alt="CI"></a>
+<a href="https://github.com/hongphong5115/rmx3370_misc/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/hongphong5115/rmx3370_misc/codeql.yml?branch=main&amp;label=CodeQL&amp;style=flat-square&amp;labelColor=242935" alt="CodeQL"></a>
 <a href="https://github.com/hongphong5115/rmx3370_misc/tree/main/modules"><img src="https://img.shields.io/badge/Android-13-4c8b6e?logo=android&amp;logoColor=white&amp;style=flat-square&amp;labelColor=242935" alt="Android 13"></a>
 <a href="modules/dev-agy/README.md"><img src="https://img.shields.io/badge/realme_UI-4.0-2878b5?label=realme%20UI&amp;style=flat-square&amp;labelColor=242935" alt="realme UI 4.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-677484?label=license&amp;style=flat-square&amp;labelColor=242935" alt="MIT"></a>
