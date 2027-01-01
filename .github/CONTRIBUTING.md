@@ -12,6 +12,22 @@ Search [existing issues](https://github.com/hongphong5115/rmx3370_misc/issues) f
 
 For compiler or packaging errors, [report a build failure](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=build_report.yml) with the source revision and the first error. [Discussions](https://github.com/hongphong5115/rmx3370_misc/discussions/categories/q-a) is the place for setup questions.
 
+## Open a fresh clone in Antigravity
+
+Clone the repository into a new directory. On Windows, PowerShell works for a source review. For module builds, see the [Linux and WSL requirements](../modules/README.md).
+
+```sh
+git clone https://github.com/hongphong5115/rmx3370_misc.git
+```
+
+Open `rmx3370_misc` itself as the project. Antigravity reads [AGENTS.md](../AGENTS.md) and discovers the [repository skill](../.agents/skills/rmx3370-github/SKILL.md) in the clone. Try the following read-only request in a new conversation.
+
+```text
+/rmx3370-github Identify the repository and commit. Check the module and APK jobs without changing files, starting workflows or publishing anything.
+```
+
+If the command is missing, ask the agent to read the two files linked above. The optional status script needs Python 3.10+ and an authenticated GitHub CLI. You can also use the Actions links below. Install the build tools separately and keep signing credentials outside the checkout.
+
 ## Prepare a patch
 
 Fork the project, branch from `main` and keep unrelated changes separate. Preserve upstream attribution and the [project license](../LICENSE) and third-party notices. Keep private logs, proprietary files, signing keys and build outputs out of the patch.

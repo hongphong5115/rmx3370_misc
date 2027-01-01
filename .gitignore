@@ -26,3 +26,12 @@ __pycache__/
 *.zip
 *.vhdx
 *.tar.gz
+
+# Keep personal agent settings local. Share only the RMX3370 project skill.
+!/.agents/
+/.agents/**
+!/.agents/skills/
+!/.agents/skills/rmx3370-github/
+!/.agents/skills/rmx3370-github/SKILL.md
+!/.agents/skills/rmx3370-github/scripts/
+!/.agents/skills/rmx3370-github/scripts/preflight.py

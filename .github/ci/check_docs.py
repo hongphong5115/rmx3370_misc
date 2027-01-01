@@ -113,7 +113,7 @@ def check(tracked):
     for name in sorted(tracked):
         if not name.endswith((".md", ".yml", ".yaml")):
             continue
-        if not (name.startswith((".github/", "docs/", "modules/")) or name.count("/") <= 1):
+        if not (name.startswith((".agents/skills/", ".github/", "docs/", "modules/")) or name.count("/") <= 1):
             continue
         text = Path(name).read_text(encoding="utf-8")
         if not text.strip() or "\ufffd" in text:
