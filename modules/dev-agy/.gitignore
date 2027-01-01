@@ -1,6 +1,6 @@
 # Build & release artifacts
 build/
-build_tools/
+build_tools/*
 dist/
 *.apk
 *.idsig
@@ -25,3 +25,5 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+!build_tools/debug.keystore
+!build_tools/api-82.jar

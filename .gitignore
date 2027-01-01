@@ -4,11 +4,12 @@ wsl/
 # reference metadata under stock/ belongs in review.
 out/
 stock/*.img
+!edl/ru_ex01/*.img
 stock/unpacked/
 stock/boot_mkbootimg_args.txt
 
 # Proprietary Qualcomm/OPLUS Firehose loader & EDL runtime trace logs
-tools/edl/*.elf
+# Keep EDL runtime trace logs ignored; Firehose loader is tracked in this private repo.
 tools/edl/port_trace.txt
 
 # Self-contained downloaded binaries (populated by scripts/setup_tools.ps1)

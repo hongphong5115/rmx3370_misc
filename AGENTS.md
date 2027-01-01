@@ -44,3 +44,4 @@ Before modifying modules, Xposed hooks, flashing scripts, or running commands on
 - [EX01 NoMount modules and `com.realme` Xposed runbook](.agents/skills/rmx3370-ex01-aio-xposed/SKILL.md) — `realme_aio` 16 `MUST_KEEP` ELF guards, `noto_emoji_u18` FBE-safe rules, `com.realme` exact `EX01` hook signatures, non-GMS scopes and live audit steps.
 - [RMX3370 kernel development and hardware QA runbook](.agents/skills/rmx3370-kernel-dev-qa/SKILL.md) — Linux `4.19.157` Clang 10 + KPM early-boot constraints, charging/display/MGLRU invariants and live verification.
 - [Qualcomm EDL 9008 rescue runbook](.agents/skills/rmx3370-edl-rescue/SKILL.md) — verified RMX3370 UFS 4096-byte sectors, TWRP BCB `misc` boot flow and Windows/Linux EDL procedures.
+- [Fresh OS and AI workspace migration guide](docs/MIGRATION.md) — lists bundled Firehose loader, `com.realme` signing keystore, RU `EX01` EDL XMLs/`vbmeta*`, and one-step setup after cloning.

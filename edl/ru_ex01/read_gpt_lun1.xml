@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <program SECTOR_SIZE_IN_BYTES="4096" filename="gpt_main_lun1.bin" label="gpt_main_lun1" num_partition_sectors="64" physical_partition_number="1" start_sector="0" />
+</data>
