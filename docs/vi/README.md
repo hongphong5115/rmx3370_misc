@@ -4,6 +4,7 @@
 
 | Bạn muốn làm gì? | Xem hướng dẫn |
 | --- | --- |
+| Dùng trợ lý AI trên máy mới | [Hướng dẫn của dự án](../../AGENTS.md) và [cách chọn môi trường](AI.md) |
 | Chọn mô-đun hoặc ứng dụng | [Các gói tải về](../../README.vi.md#chọn-gói-cần-tải) |
 | Tự tạo ZIP hoặc APK | [Biên dịch](../../README.vi.md#biên-dịch) |
 | Xem lưu ý về TWRP, EDL và cảm biến | [Khôi phục](../../README.vi.md#khôi-phục) |

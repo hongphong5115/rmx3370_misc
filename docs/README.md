@@ -4,6 +4,7 @@
 
 | Task | Guide |
 | --- | --- |
+| Use an AI assistant on a new machine | [Project instructions](../AGENTS.md) and [workspace setup](AI.md) |
 | Choose a module or app | [Package comparison](../README.md#packages) |
 | Find the realme app after installation | [Settings in Vector](../modules/dev-agy/README.md#where-are-the-settings) |
 | Build a ZIP or APK | [Module builds](../modules/) |

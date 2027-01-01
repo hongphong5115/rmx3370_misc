@@ -4,6 +4,10 @@
 
 Bạn có thể báo lỗi, sửa tài liệu hoặc gửi bản vá. Đọc [quy tắc ứng xử](CODE_OF_CONDUCT.md) trước khi tham gia và [báo riêng](SECURITY.md) nếu vấn đề liên quan đến bảo mật.
 
+## Làm việc với trợ lý AI
+
+Mở thư mục gốc hoặc gửi riêng [AGENTS.md](../../AGENTS.md) dưới dạng văn bản. Xem [cách sử dụng trên máy mới](AI.md) để chọn môi trường và thử một yêu cầu chỉ đọc. Hãy đối chiếu kết quả với [CI](../../.github/workflows/ci.yml) và giữ thông tin đăng nhập ngoài cuộc trò chuyện.
+
 ## Tìm phần cần sửa
 
 - [Mô-đun](../../modules/) để đóng gói ZIP và kiểm thử ứng dụng.

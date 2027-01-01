@@ -8,6 +8,8 @@ description: >-
 
 # RMX3370 repository workflow
 
+You can follow this guide as plain Markdown. See [workspace setup](../../../docs/AI.md) for environments with limited access.
+
 Read [AGENTS.md](../../../AGENTS.md) and [Contributing](../../../.github/CONTRIBUTING.md) in the target checkout. Use the requester's language in conversation. Keep public work in English. With no task specified, identify the checkout and offer a read-only review.
 
 ## Establish the target
@@ -48,6 +50,8 @@ For a read-only snapshot, use the optional [preflight script](scripts/preflight.
 python3 .agents/skills/rmx3370-github/scripts/preflight.py --repo kernel
 python3 .agents/skills/rmx3370-github/scripts/preflight.py --repo toolkit
 ```
+
+If the Python launcher is `py -3` or `python`, substitute it for `python3`. No Python installation is needed to read the guide.
 
 Use `--repo both` for a combined review. Append `--expect` and the project's full 40-character SHA when checking a specific tip of `main`. The script reads upstream GitHub data independently of local changes. Exit 0 means the expected jobs and tag rules matched. An incomplete result requires review. If access is unavailable or the candidate is on another branch, compare the actual tag rules and Actions jobs manually.
 

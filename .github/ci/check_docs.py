@@ -12,6 +12,7 @@ from markdown_it import MarkdownIt
 
 REPOSITORY = "hongphong5115/rmx3370_misc"
 PAGES = {
+    "AGENTS.md", "docs/AI.md", "docs/vi/AI.md",
     "README.md", "README.vi.md", "THIRD-PARTY-NOTICES.md", "docs/README.md",
     "docs/VERIFY.md", "docs/vi/README.md", "docs/vi/VERIFY.md",
     ".github/CONTRIBUTING.md", ".github/SECURITY.md", ".github/CODE_OF_CONDUCT.md",
@@ -100,6 +101,8 @@ def check(tracked):
     missing = PAGES - tracked
     if missing:
         raise SystemExit("Missing guides: " + ", ".join(sorted(missing)))
+    if Path("AGENTS.md").is_symlink():
+        raise SystemExit("Keep AGENTS.md as a regular file for cross-platform checkouts.")
     directories = {"."}
     for name in tracked:
         directory = posixpath.dirname(name)
@@ -142,6 +145,9 @@ def check(tracked):
 
     if "README.vi.md" not in pages["README.md"].links or "README.md" not in pages["README.vi.md"].links:
         problems.append("Both READMEs must link to the other language.")
+    for page, translation in (("docs/AI.md", "docs/vi/AI.md"), ("docs/vi/AI.md", "docs/AI.md")):
+        if not any(local_target(page, link) == translation for link in pages[page].links):
+            problems.append(f"{page}: missing link to {translation}")
     check_downloads(pages, texts, problems)
     if problems:
         raise SystemExit("\n".join(problems))

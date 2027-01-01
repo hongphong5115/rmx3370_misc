@@ -129,15 +129,18 @@ def main():
     for key in PROJECTS if args.repo == "both" else [args.repo]:
         try:
             snapshot(key, args.expect)
+            continue
         except FileNotFoundError:
-            print("  REVIEW    GitHub CLI (gh) is missing. Use the Actions and Rules pages or install gh.")
-            return 1
+            print("  REVIEW    GitHub CLI (gh) is unavailable. Review the checks in a browser.")
         except (RuntimeError, OSError, subprocess.TimeoutExpired, KeyError, TypeError, ValueError) as exc:
-            failed = True
             reason = str(exc) if isinstance(exc, RuntimeError) else (
                 type(exc).__name__ + " - check gh access and API responses"
             )
             print(f"  REVIEW    {reason}")
+        failed = True
+        repo = PROJECTS[key][0]
+        print(f"  Actions    https://github.com/{repo}/actions")
+        print(f"  Rules      https://github.com/{repo}/rules")
     print("\nSnapshot incomplete." if failed else "\nExpected CI, CodeQL jobs and tag rules matched.")
     print("Review alerts, release artifacts, signing and owner approval separately. Nothing was published.")
     return 1 if failed else 0

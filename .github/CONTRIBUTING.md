@@ -12,21 +12,11 @@ Search [existing issues](https://github.com/hongphong5115/rmx3370_misc/issues) f
 
 For compiler or packaging errors, [report a build failure](https://github.com/hongphong5115/rmx3370_misc/issues/new?template=build_report.yml) with the source revision and the first error. [Discussions](https://github.com/hongphong5115/rmx3370_misc/discussions/categories/q-a) is the place for setup questions.
 
-## Open a fresh clone in Antigravity
+## Working with an AI assistant
 
-Clone the repository into a new directory. On Windows, PowerShell works for a source review. For module builds, see the [Linux and WSL requirements](../modules/README.md).
+Start with [AGENTS.md](../AGENTS.md). Open the repository root, or attach that file as plain text if the assistant cannot see your checkout. The [setup guide](../docs/AI.md) covers local workspaces, remote sessions and chat-only reviews.
 
-```sh
-git clone https://github.com/hongphong5115/rmx3370_misc.git
-```
-
-Open `rmx3370_misc` itself as the project. Antigravity reads [AGENTS.md](../AGENTS.md) and discovers the [repository skill](../.agents/skills/rmx3370-github/SKILL.md) in the clone. Try the following read-only request in a new conversation.
-
-```text
-/rmx3370-github Identify the repository and commit. Check the module and APK jobs without changing files, starting workflows or publishing anything.
-```
-
-If the command is missing, ask the agent to read the two files linked above. The optional status script needs Python 3.10+ and an authenticated GitHub CLI. You can also use the Actions links below. Install the build tools separately and keep signing credentials outside the checkout.
+For a first check, ask the assistant to identify the project, revision and required jobs without changing anything. Check its answer against [CI](workflows/ci.yml). Review proposed edits before applying them and keep credentials outside prompts.
 
 ## Prepare a patch
 
