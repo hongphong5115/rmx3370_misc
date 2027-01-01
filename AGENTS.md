@@ -35,3 +35,12 @@ Use a regular clone for review on Windows, Linux or macOS. Discover the JDK, And
 Preserve the [MIT license](LICENSE) and [third-party terms](THIRD-PARTY-NOTICES.md).
 
 Before creating a `v*` tag, match **Documentation**, **NoMount modules** and **Vector APK** to the exact candidate SHA. The maintainer publishes the selected ZIPs, signed APK and checksum manifest. Never ship the CI debug APK.
+
+## Device hardware, stealth and safety rules
+
+Before modifying modules, Xposed hooks, flashing scripts, or running commands on a physical RMX3370 (`RMX3370_13.1.0.1100(EX01)`), read these technical runbooks:
+
+- [Device, EDL, charging and stealth guardrails](.agents/rules/rmx3370-device-safety.md) — non-negotiable hardware boundaries (`xbl`/`ddr` off-limits, lost DeepTest token recovery path, 2S battery `MP2650`/`RK826` limits, zero-leak stealth, no autonomous reboot over wireless ADB).
+- [EX01 NoMount modules and `com.realme` Xposed runbook](.agents/skills/rmx3370-ex01-aio-xposed/SKILL.md) — `realme_aio` 16 `MUST_KEEP` ELF guards, `noto_emoji_u18` FBE-safe rules, `com.realme` exact `EX01` hook signatures, non-GMS scopes and live audit steps.
+- [RMX3370 kernel development and hardware QA runbook](.agents/skills/rmx3370-kernel-dev-qa/SKILL.md) — Linux `4.19.157` Clang 10 + KPM early-boot constraints, charging/display/MGLRU invariants and live verification.
+- [Qualcomm EDL 9008 rescue runbook](.agents/skills/rmx3370-edl-rescue/SKILL.md) — verified RMX3370 UFS 4096-byte sectors, TWRP BCB `misc` boot flow and Windows/Linux EDL procedures.

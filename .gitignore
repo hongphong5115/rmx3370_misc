@@ -27,13 +27,21 @@ __pycache__/
 *.vhdx
 *.tar.gz
 
-# Keep personal agent settings local. Share only the RMX3370 project skill.
+# Keep personal agent settings local. Share only the RMX3370 project rules and skills.
 /AGENTS.local.md
 /AGENTS.override.md
 !/.agents/
 /.agents/**
+!/.agents/rules/
+!/.agents/rules/rmx3370-device-safety.md
 !/.agents/skills/
 !/.agents/skills/rmx3370-github/
 !/.agents/skills/rmx3370-github/SKILL.md
 !/.agents/skills/rmx3370-github/scripts/
 !/.agents/skills/rmx3370-github/scripts/preflight.py
+!/.agents/skills/rmx3370-ex01-aio-xposed/
+!/.agents/skills/rmx3370-ex01-aio-xposed/SKILL.md
+!/.agents/skills/rmx3370-kernel-dev-qa/
+!/.agents/skills/rmx3370-kernel-dev-qa/SKILL.md
+!/.agents/skills/rmx3370-edl-rescue/
+!/.agents/skills/rmx3370-edl-rescue/SKILL.md
