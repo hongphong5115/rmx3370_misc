@@ -36,12 +36,12 @@ Preserve the [MIT license](LICENSE) and [third-party terms](THIRD-PARTY-NOTICES.
 
 Before creating a `v*` tag, match **Documentation**, **NoMount modules** and **Vector APK** to the exact candidate SHA. The maintainer publishes the selected ZIPs, signed APK and checksum manifest. Never ship the CI debug APK.
 
-## Device hardware, stealth and safety rules
+## Device and hardware guides
 
-Before modifying modules, Xposed hooks, flashing scripts, or running commands on a physical RMX3370 (`RMX3370_13.1.0.1100(EX01)`), read these technical runbooks:
+Before changing modules, Xposed hooks, flashing scripts or running commands on a physical RMX3370 (`RMX3370_13.1.0.1100(EX01)`), read these guides:
 
-- [Device, EDL, charging and stealth guardrails](.agents/rules/rmx3370-device-safety.md) — non-negotiable hardware boundaries (`xbl`/`ddr` off-limits, lost DeepTest token recovery path, 2S battery `MP2650`/`RK826` limits, zero-leak stealth, no autonomous reboot over wireless ADB).
-- [EX01 NoMount modules and `com.realme` Xposed runbook](.agents/skills/rmx3370-ex01-aio-xposed/SKILL.md) — `realme_aio` 16 `MUST_KEEP` ELF guards, `noto_emoji_u18` FBE-safe rules, `com.realme` exact `EX01` hook signatures, non-GMS scopes and live audit steps.
-- [RMX3370 kernel development and hardware QA runbook](.agents/skills/rmx3370-kernel-dev-qa/SKILL.md) — Linux `4.19.157` Clang 10 + KPM early-boot constraints, charging/display/MGLRU invariants and live verification.
-- [Qualcomm EDL 9008 rescue runbook](.agents/skills/rmx3370-edl-rescue/SKILL.md) — verified RMX3370 UFS 4096-byte sectors, TWRP BCB `misc` boot flow and Windows/Linux EDL procedures.
-- [Fresh OS and AI workspace migration guide](docs/MIGRATION.md) — lists bundled Firehose loader, `com.realme` signing keystore, RU `EX01` EDL XMLs/`vbmeta*`, and one-step setup after cloning.
+- **[Device and safety limits](.agents/rules/rmx3370-device-safety.md).** Covers bootloader and EDL boundaries, dual-cell battery charging limits, userspace stealth rules and wireless ADB safety.
+- **[EX01 modules and Vector app](.agents/skills/rmx3370-ex01-aio-xposed/SKILL.md).** Covers `realme_aio` `MUST_KEEP` ELF paths, `noto_emoji_u18` FBE-safe rules, verified `EX01` hook signatures, non-GMS scopes and post-reboot checks.
+- **[Kernel build and verification](.agents/skills/rmx3370-kernel-dev-qa/SKILL.md).** Covers Linux 4.19.157 Clang 10 and KPM constraints, driver notes and post-flash device checks.
+- **[EDL 9008 recovery guide](.agents/skills/rmx3370-edl-rescue/SKILL.md).** Lists verified RMX3370 4096-byte UFS sectors, TWRP `misc` BCB booting and Windows and Linux EDL commands.
+- **[Workspace migration](docs/MIGRATION.md).** Lists the bundled Firehose loader, `com.realme` signing key, RU `EX01` EDL XMLs and setup steps after cloning.
